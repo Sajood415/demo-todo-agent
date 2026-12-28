@@ -42,6 +42,7 @@
     "jsdom": "^31.3.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
+    "vercel": "^69.10.0",
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.28.0"
