@@ -55,6 +55,13 @@ export function TodoApp() {
     toast("Task deleted");
   }
 
+  function clearCompleted() {
+    const count = tasks.filter((task) => task.completed).length;
+    if (count === 0) return;
+    setTasks((prev) => prev.filter((task) => !task.completed));
+    toast(`Cleared ${count} ${count === 1 ? "task" : "tasks"}`);
+  }
+
   return (
     <div className="mx-auto w-full max-w-[600px] px-4 py-8">
       <Card>
@@ -65,7 +72,12 @@ export function TodoApp() {
         <CardContent className="flex flex-col gap-4">
           <AddTaskForm onAdd={addTask} />
           <TaskCount tasks={tasks} />
-          <TaskFilters current={filter} onChange={setFilter} />
+          <TaskFilters
+            current={filter}
+            onChange={setFilter}
+            completedCount={tasks.filter((t) => t.completed).length}
+            onClearCompleted={clearCompleted}
+          />
           <TaskList
             tasks={filteredTasks}
             onToggle={toggleTask}
