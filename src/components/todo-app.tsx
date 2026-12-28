@@ -66,7 +66,9 @@ export function TodoApp() {
     <div className="mx-auto w-full max-w-[600px] px-4 py-8">
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl text-primary">Todo App</CardTitle>
+          <CardTitle>
+            <h1 className="text-xl text-primary">Todo App</h1>
+          </CardTitle>
           <CardDescription>Keep track of your tasks</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">

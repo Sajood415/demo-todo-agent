@@ -23,28 +23,25 @@ export function AddTaskForm({ onAdd }: AddTaskFormProps) {
     setText("");
   }
 
-  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      handleSubmit();
-    }
+  function handleFormSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    handleSubmit();
   }
 
   return (
-    <div className="flex gap-2">
+    <form className="flex gap-2" onSubmit={handleFormSubmit}>
       <Input
         type="text"
         placeholder="What needs to be done?"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        onKeyDown={handleKeyDown}
         aria-label="New task text"
         className="flex-1"
       />
-      <Button onClick={handleSubmit} aria-label="Add task">
+      <Button type="submit" aria-label="Add task">
         <Plus data-icon="inline-start" className="size-4" />
         Add
       </Button>
-    </div>
+    </form>
   );
 }
