@@ -1,8 +1,9 @@
+import { TodoApp } from "@/components/todo-app";
+
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center p-8">
-      <h1 className="text-3xl font-bold text-primary">Todo App</h1>
-      <p className="mt-2 text-muted-foreground">Coming soon</p>
+    <main className="flex flex-1 flex-col items-center">
+      <TodoApp />
     </main>
   );
 }
