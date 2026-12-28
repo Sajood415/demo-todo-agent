@@ -1,10 +1,12 @@
 "use client";
 
+import { useState, useMemo } from "react";
 import { toast } from "sonner";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import type { Task } from "@/types/todo";
 import { AddTaskForm } from "@/components/add-task-form";
 import { TaskCount } from "@/components/task-count";
+import { TaskFilters, type FilterValue } from "@/components/task-filters";
 import { TaskList } from "@/components/task-list";
 import {
   Card,
@@ -17,6 +19,18 @@ import {
 
 export function TodoApp() {
   const [tasks, setTasks] = useLocalStorage<Task[]>("demo-todo-tasks", []);
+  const [filter, setFilter] = useState<FilterValue>("all");
+
+  const filteredTasks = useMemo(() => {
+    switch (filter) {
+      case "active":
+        return tasks.filter((task) => !task.completed);
+      case "completed":
+        return tasks.filter((task) => task.completed);
+      default:
+        return tasks;
+    }
+  }, [tasks, filter]);
 
   function addTask(text: string) {
     const newTask: Task = {
@@ -51,7 +65,19 @@ export function TodoApp() {
         <CardContent className="flex flex-col gap-4">
           <AddTaskForm onAdd={addTask} />
           <TaskCount tasks={tasks} />
-          <TaskList tasks={tasks} onToggle={toggleTask} onDelete={deleteTask} />
+          <TaskFilters current={filter} onChange={setFilter} />
+          <TaskList
+            tasks={filteredTasks}
+            onToggle={toggleTask}
+            onDelete={deleteTask}
+            emptyMessage={
+              filter === "active"
+                ? "No active tasks"
+                : filter === "completed"
+                  ? "No completed tasks"
+                  : undefined
+            }
+          />
         </CardContent>
         <CardFooter>
           <p className="text-xs text-muted-foreground">

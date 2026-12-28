@@ -7,13 +7,14 @@ interface TaskListProps {
   tasks: Task[];
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
+  emptyMessage?: string;
 }
 
-export function TaskList({ tasks, onToggle, onDelete }: TaskListProps) {
+export function TaskList({ tasks, onToggle, onDelete, emptyMessage }: TaskListProps) {
   if (tasks.length === 0) {
     return (
       <p className="py-8 text-center text-sm text-muted-foreground">
-        No tasks yet. Add one above!
+        {emptyMessage ?? "No tasks yet. Add one above!"}
       </p>
     );
   }
