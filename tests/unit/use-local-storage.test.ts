@@ -37,12 +37,14 @@ describe("useLocalStorage", () => {
     );
   });
 
-  it("reads an existing value from localStorage", () => {
+  it("reads an existing value from localStorage after hydration", () => {
     window.localStorage.setItem("test-key", JSON.stringify("stored"));
 
     const { result } = renderHook(() =>
       useLocalStorage("test-key", "default")
     );
+
+    // After hydration effect runs, the persisted value should be returned
     expect(result.current[0]).toBe("stored");
   });
 
@@ -98,5 +100,17 @@ describe("useLocalStorage", () => {
     });
 
     expect(result.current[0]).toBe(true);
+  });
+
+  it("does not overwrite localStorage with initialValue on mount", () => {
+    // Pre-populate localStorage with existing data
+    window.localStorage.setItem("test-key", JSON.stringify("existing-data"));
+
+    renderHook(() => useLocalStorage("test-key", "default"));
+
+    // localStorage should still contain the original value, not the initialValue
+    expect(window.localStorage.getItem("test-key")).toBe(
+      JSON.stringify("existing-data")
+    );
   });
 });
