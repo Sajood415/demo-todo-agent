@@ -69,7 +69,7 @@ export function TodoApp() {
           <CardTitle>
             <h1 className="text-xl text-primary">Todo App</h1>
           </CardTitle>
-          <CardDescription>Keep track of your tasks</CardDescription>
+          <CardDescription>Keep track of your tasks — built by AI agents</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <AddTaskForm onAdd={addTask} />
