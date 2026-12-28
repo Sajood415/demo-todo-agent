@@ -1,9 +1,11 @@
 "use client";
 
+import { toast } from "sonner";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import type { Task } from "@/types/todo";
 import { AddTaskForm } from "@/components/add-task-form";
 import { TaskCount } from "@/components/task-count";
+import { TaskList } from "@/components/task-list";
 import {
   Card,
   CardHeader,
@@ -26,6 +28,19 @@ export function TodoApp() {
     setTasks((prev) => [newTask, ...prev]);
   }
 
+  function toggleTask(id: string) {
+    setTasks((prev) =>
+      prev.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+      )
+    );
+  }
+
+  function deleteTask(id: string) {
+    setTasks((prev) => prev.filter((task) => task.id !== id));
+    toast("Task deleted");
+  }
+
   return (
     <div className="mx-auto w-full max-w-[600px] px-4 py-8">
       <Card>
@@ -36,6 +51,7 @@ export function TodoApp() {
         <CardContent className="flex flex-col gap-4">
           <AddTaskForm onAdd={addTask} />
           <TaskCount tasks={tasks} />
+          <TaskList tasks={tasks} onToggle={toggleTask} onDelete={deleteTask} />
         </CardContent>
         <CardFooter>
           <p className="text-xs text-muted-foreground">
